@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Manthan Paliwal | Cybersecurity & AI Automation Engineer",
   description:
-    "Portfolio of Manthan Paliwal — BCA final-year student passionate about cybersecurity, agentic AI systems, and intelligent automation. Building secure, scalable, and innovative technology solutions.",
+    "Portfolio of Manthan Paliwal — BCA final-year student passionate about cybersecurity, agentic AI systems, and intelligent automation.",
   keywords: [
     "Manthan Paliwal",
     "Cybersecurity",
@@ -24,25 +24,13 @@ export const metadata: Metadata = {
     "Agentic AI",
     "Ethical Hacking",
     "Portfolio",
-    "BCA",
-    "Python",
-    "NVIDIA Deep Learning",
   ],
   authors: [{ name: "Manthan Paliwal" }],
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
   openGraph: {
     title: "Manthan Paliwal | Cybersecurity & AI Automation Engineer",
     description:
       "Portfolio of Manthan Paliwal — Building secure, scalable, and innovative technology solutions.",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Manthan Paliwal | Cybersecurity & AI Automation Engineer",
-    description:
-      "Portfolio of Manthan Paliwal — Building secure, scalable, and innovative technology solutions.",
   },
 };
 
@@ -52,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

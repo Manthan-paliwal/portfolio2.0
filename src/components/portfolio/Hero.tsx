@@ -1,168 +1,168 @@
 "use client";
 
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { resumeData } from "@/data/resume";
-import { ArrowDown, Download, Mail } from "lucide-react";
-
-function FloatingOrb({
-  className,
-  delay = 0,
-}: {
-  className: string;
-  delay?: number;
-}) {
-  return (
-    <motion.div
-      className={`absolute rounded-full blur-3xl opacity-20 ${className}`}
-      animate={{
-        y: [0, -30, 0],
-        x: [0, 15, 0],
-        scale: [1, 1.1, 1],
-      }}
-      transition={{
-        duration: 8,
-        repeat: Infinity,
-        delay,
-        ease: "easeInOut",
-      }}
-    />
-  );
-}
-
-function GridPattern() {
-  return (
-    <div className="absolute inset-0 overflow-hidden opacity-[0.03]">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-      />
-    </div>
-  );
-}
 
 export default function Hero() {
-  const { name, title, heroIntro, email, resumeUrl } = resumeData;
+  const { heroGreeting, typingPhrases, heroQuote, resumeUrl, github, linkedin } = resumeData;
+  const [displayText, setDisplayText] = useState("");
+  const phraseIndexRef = useRef(0);
+  const charIndexRef = useRef(0);
+  const isDeletingRef = useRef(false);
+
+  useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    function tick() {
+      const currentPhrase = typingPhrases[phraseIndexRef.current];
+      const ci = charIndexRef.current;
+      const del = isDeletingRef.current;
+      let speed = 100;
+
+      if (del) {
+        charIndexRef.current = ci - 1;
+        setDisplayText(currentPhrase.substring(0, ci - 1));
+        speed = 50;
+      } else {
+        charIndexRef.current = ci + 1;
+        setDisplayText(currentPhrase.substring(0, ci + 1));
+        speed = 100;
+      }
+
+      if (!del && ci === currentPhrase.length) {
+        isDeletingRef.current = true;
+        speed = 2000;
+      } else if (del && ci === 0) {
+        isDeletingRef.current = false;
+        phraseIndexRef.current = (phraseIndexRef.current + 1) % typingPhrases.length;
+        speed = 500;
+      }
+
+      timeoutId = setTimeout(tick, speed);
+    }
+
+    tick();
+    return () => clearTimeout(timeoutId);
+  }, [typingPhrases]);
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a0a0f]"
-    >
-      {/* Animated Background */}
-      <FloatingOrb
-        className="w-[600px] h-[600px] bg-violet-600 -top-40 -left-40"
-        delay={0}
-      />
-      <FloatingOrb
-        className="w-[500px] h-[500px] bg-cyan-500 -bottom-40 -right-40"
-        delay={2}
-      />
-      <FloatingOrb
-        className="w-[300px] h-[300px] bg-purple-500 top-1/2 left-1/2"
-        delay={4}
-      />
-      <GridPattern />
-
-      {/* Radial gradient overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#0a0a0f_70%)]" />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-6"
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-sm font-medium">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            Open to Opportunities
-          </span>
-        </motion.div>
-
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6"
-        >
-          <span className="bg-gradient-to-b from-white via-white to-gray-400 bg-clip-text text-transparent">
-            {name}
-          </span>
-        </motion.h1>
-
-        {/* Title */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-xl sm:text-2xl md:text-3xl font-medium bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent mb-6"
-        >
-          {title}
-        </motion.p>
-
-        {/* Intro */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-          className="text-gray-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          {heroIntro}
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.9 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <a
-            href={resumeUrl}
-            download
-            className="group relative inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-violet-600 to-purple-600 rounded-xl text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-violet-500/25"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              <Download size={18} />
-              Download Resume
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-violet-500 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </a>
-
-          <a
-            href={`mailto:${email}`}
-            className="group inline-flex items-center gap-2 px-8 py-4 border border-white/10 rounded-xl text-white font-semibold transition-all duration-300 hover:border-violet-500/50 hover:bg-violet-500/10 hover:shadow-lg hover:shadow-violet-500/10"
-          >
-            <Mail size={18} />
-            Contact Me
-          </a>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
+    <section id="home" className="min-h-screen flex items-center py-20 pt-[80px]">
+      <div className="max-w-[1200px] mx-auto px-5 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          {/* Text Side */}
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="flex flex-col items-center gap-2 text-gray-500"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
           >
-            <span className="text-xs uppercase tracking-widest">Scroll</span>
-            <ArrowDown size={16} />
+            <p className="text-[var(--muted-text)] text-lg mb-4">{heroGreeting}</p>
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold mb-5 leading-tight">
+              <span>{displayText}</span>
+              <span className="text-[var(--accent)] animate-[blink_1s_infinite]">|</span>
+            </h1>
+            <p className="text-[var(--muted-text)] text-lg mb-9">{heroQuote}</p>
+            <div className="flex gap-5 mb-10">
+              <a
+                href={resumeUrl}
+                download
+                className="glow-genz-button inline-block"
+              >
+                Download CV
+              </a>
+            </div>
+            <div className="flex gap-[15px]">
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link-circle"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+              </a>
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link-circle"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+              </a>
+            </div>
           </motion.div>
-        </motion.div>
+
+          {/* Solar System Side */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="flex justify-center"
+          >
+            <div className="relative w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] flex items-center justify-center">
+              {/* Sun Core */}
+              <div
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] sm:w-[168px] sm:h-[168px] rounded-full border-4 border-[#FFD700] cursor-pointer overflow-hidden transition-transform duration-300 hover:scale-110"
+                style={{ animation: "sunGlow 3s ease-in-out infinite alternate" }}
+              >
+                <div className="w-full h-full rounded-full bg-gradient-to-br from-[var(--accent)] to-[#FFD700] flex items-center justify-center">
+                  <span className="text-white font-bold text-2xl sm:text-3xl">MP</span>
+                </div>
+              </div>
+
+              {/* Orbit Icons */}
+              {resumeData.orbitIcons.map((icon, index) => {
+                const startAngle = (index * 360) / resumeData.orbitIcons.length;
+                const radius = 120 + index * 40;
+                const duration = 15 + index * 3;
+                const direction = index % 2 === 0 ? "normal" : "reverse";
+
+                return (
+                  <div
+                    key={icon.name}
+                    className="absolute top-1/2 left-1/2 w-[40px] h-[40px] sm:w-[48px] sm:h-[48px] rounded-full cursor-pointer transition-all duration-300 hover:scale-125 hover:shadow-[0_0_10px_rgba(255,56,56,0.5)]"
+                    style={{
+                      animation: `orbit${index} ${duration}s linear infinite ${direction}`,
+                    }}
+                  >
+                    <img
+                      src={icon.src}
+                      alt={icon.alt}
+                      className="w-full h-full rounded-full object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
       </div>
+
+      {/* Inject orbit keyframes */}
+      <style jsx>{`
+        ${resumeData.orbitIcons
+          .map(
+            (icon, index) => {
+              const startAngle = (index * 360) / resumeData.orbitIcons.length;
+              const radius = 120 + index * 40;
+              return `
+            @keyframes orbit${index} {
+              from {
+                transform: rotate(${startAngle}deg) translateX(${radius}px) rotate(-${startAngle}deg);
+              }
+              to {
+                transform: rotate(${startAngle + 360}deg) translateX(${radius}px) rotate(-${startAngle + 360}deg);
+              }
+            }
+          `;
+            }
+          )
+          .join("")}
+      `}</style>
     </section>
   );
 }

@@ -2,94 +2,57 @@
 
 import { motion } from "framer-motion";
 import { resumeData } from "@/data/resume";
-import { User, Target, Zap } from "lucide-react";
 
 export default function About() {
-  const { about, careerSummary, careerInterest } = resumeData;
-
-  const highlights = [
-    {
-      icon: <User className="w-5 h-5" />,
-      label: "Background",
-      value: "BCA Final Year Student",
-    },
-    {
-      icon: <Target className="w-5 h-5" />,
-      label: "Focus",
-      value: "Cybersecurity & Agentic AI",
-    },
-    {
-      icon: <Zap className="w-5 h-5" />,
-      label: "Passion",
-      value: "Building Secure & Smart Systems",
-    },
-  ];
+  const { aboutText, skills, codeBlock } = resumeData;
 
   return (
-    <section id="about" className="relative py-24 sm:py-32 bg-[#0a0a0f]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-sm font-medium uppercase tracking-widest text-violet-400 mb-3 block">
-            About Me
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Get to Know Me
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-violet-500 to-cyan-500 mx-auto rounded-full" />
-        </motion.div>
+    <section id="about" className="py-[60px]">
+      <div className="max-w-[1200px] mx-auto px-5">
+        <h2 className="section-title">About Me</h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-          {/* Text Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mt-[60px]">
+          {/* Text Side */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-3 space-y-6"
+            viewport={{ once: true }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
           >
-            <p className="text-gray-300 text-lg leading-relaxed">{about}</p>
-            <p className="text-gray-400 leading-relaxed">{careerSummary}</p>
-            <div className="mt-6 p-5 rounded-xl border border-violet-500/20 bg-violet-500/5">
-              <p className="text-sm text-violet-300 font-medium mb-1">
-                Career Interest
-              </p>
-              <p className="text-gray-300">{careerInterest}</p>
+            <p className="mb-5 leading-loose text-[var(--muted-text)] text-lg">
+              {aboutText}
+            </p>
+            <div className="mt-8">
+              <h3 className="text-[var(--text)] mb-5 text-xl font-semibold">
+                Skills & Technologies
+              </h3>
+              <div className="flex flex-wrap gap-3">
+                {skills.map((skill) => (
+                  <span key={skill} className="skill-tag">
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
 
-          {/* Highlights Cards */}
+          {/* Code Animation Side */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="lg:col-span-2 space-y-4"
+            viewport={{ once: true }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
+            className="flex justify-center items-center"
           >
-            {highlights.map((item, i) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-                className="group flex items-start gap-4 p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-violet-500/30 hover:bg-violet-500/5 transition-all duration-300"
-              >
-                <div className="p-3 rounded-lg bg-violet-500/10 text-violet-400 group-hover:bg-violet-500/20 transition-colors">
-                  {item.icon}
-                </div>
-                <div>
-                  <p className="text-sm text-gray-500 mb-1">{item.label}</p>
-                  <p className="text-white font-medium">{item.value}</p>
-                </div>
-              </motion.div>
-            ))}
+            <div className="bg-black/50 border border-[rgba(255,56,56,0.3)] rounded-xl p-8 font-mono text-lg text-[var(--accent)] shadow-[0_10px_30px_rgba(0,0,0,0.3)]">
+              <div className="mb-2">const developer = {"{"}</div>
+              <div className="mb-2 ml-5">name: &apos;{codeBlock.name}&apos;,</div>
+              <div className="mb-2 ml-5">role: &apos;{codeBlock.role}&apos;,</div>
+              <div className="mb-2 ml-5">
+                passion: &apos;{codeBlock.passion}&apos;
+              </div>
+              <div>{"}"}</div>
+            </div>
           </motion.div>
         </div>
       </div>
