@@ -46,6 +46,17 @@ export default function Hero() {
     return () => clearTimeout(timeoutId);
   }, [typingPhrases]);
 
+  // Orbit configuration for each tech icon
+  // Each icon orbits at a different radius, speed, and starting angle
+  const orbits = [
+    { icon: resumeData.orbitIcons[0], radius: 70, duration: 8,  startAngle: 0,   size: 40, label: "Python" },
+    { icon: resumeData.orbitIcons[1], radius: 100, duration: 12, startAngle: 72,  size: 36, label: "C" },
+    { icon: resumeData.orbitIcons[2], radius: 130, duration: 16, startAngle: 144, size: 38, label: "C++" },
+    { icon: resumeData.orbitIcons[3], radius: 100, duration: 10, startAngle: 216, size: 36, label: "Java" },
+    { icon: resumeData.orbitIcons[4], radius: 130, duration: 18, startAngle: 288, size: 34, label: "Linux" },
+    { icon: resumeData.orbitIcons[5], radius: 70, duration: 14, startAngle: 180, size: 34, label: "Git" },
+  ];
+
   return (
     <section id="home" className="min-h-screen flex items-center py-20 pt-[80px]">
       <div className="max-w-[1200px] mx-auto px-5 w-full">
@@ -95,74 +106,108 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Solar System Side */}
+          {/* Solar System — Orbiting Icons around glowing MP sun */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
             className="flex justify-center"
           >
-            <div className="relative w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] flex items-center justify-center">
-              {/* Sun Core */}
-              <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] sm:w-[168px] sm:h-[168px] rounded-full border-4 border-[#FFD700] cursor-pointer overflow-hidden transition-transform duration-300 hover:scale-110"
-                style={{ animation: "sunGlow 3s ease-in-out infinite alternate" }}
+            <div className="relative w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] lg:w-[500px] lg:h-[500px] flex items-center justify-center">
+              {/* Orbit Ring Visuals */}
+              {[70, 100, 130].map((r, i) => (
+                <div
+                  key={`ring-${i}`}
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    width: r * 2,
+                    height: r * 2,
+                    border: `1px solid rgba(255, 56, 56, ${0.06 + i * 0.03})`,
+                    boxShadow: `0 0 ${4 + i * 2}px rgba(255, 56, 56, ${0.02 + i * 0.01})`,
+                  }}
+                />
+              ))}
+
+              {/* Sun Core with "MP" — pulsing glow */}
+              <motion.div
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
+                animate={{
+                  boxShadow: [
+                    "0 0 30px rgba(255,215,0,0.5), 0 0 60px rgba(255,215,0,0.25), 0 0 90px rgba(255,215,0,0.1), inset 0 0 20px rgba(255,215,0,0.3)",
+                    "0 0 50px rgba(255,215,0,0.8), 0 0 100px rgba(255,215,0,0.4), 0 0 150px rgba(255,215,0,0.15), inset 0 0 30px rgba(255,215,0,0.5)",
+                    "0 0 30px rgba(255,215,0,0.5), 0 0 60px rgba(255,215,0,0.25), 0 0 90px rgba(255,215,0,0.1), inset 0 0 20px rgba(255,215,0,0.3)",
+                  ],
+                }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <div className="w-full h-full rounded-full bg-gradient-to-br from-[var(--accent)] to-[#FFD700] flex items-center justify-center">
-                  <span className="text-white font-bold text-2xl sm:text-3xl">MP</span>
+                <div className="w-[90px] h-[90px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px] rounded-full border-[3px] border-[#FFD700] cursor-pointer overflow-hidden transition-transform duration-300 hover:scale-110">
+                  <div className="w-full h-full rounded-full bg-gradient-to-br from-[#FFD700] via-[var(--accent)] to-[#FF5C5C] flex items-center justify-center">
+                    <span className="text-white font-bold text-xl sm:text-2xl lg:text-3xl drop-shadow-lg select-none">
+                      MP
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Orbit Icons */}
-              {resumeData.orbitIcons.map((icon, index) => {
-                const startAngle = (index * 360) / resumeData.orbitIcons.length;
-                const radius = 120 + index * 40;
-                const duration = 15 + index * 3;
-                const direction = index % 2 === 0 ? "normal" : "reverse";
-
-                return (
-                  <div
-                    key={icon.name}
-                    className="absolute top-1/2 left-1/2 w-[40px] h-[40px] sm:w-[48px] sm:h-[48px] rounded-full cursor-pointer transition-all duration-300 hover:scale-125 hover:shadow-[0_0_10px_rgba(255,56,56,0.5)]"
-                    style={{
-                      animation: `orbit${index} ${duration}s linear infinite ${direction}`,
+              {/* Orbiting Tech Icons */}
+              {orbits.map((orbit, index) => (
+                <motion.div
+                  key={orbit.icon.name}
+                  className="absolute top-1/2 left-1/2 z-20"
+                  style={{
+                    width: orbit.size,
+                    height: orbit.size,
+                    marginLeft: -orbit.size / 2,
+                    marginTop: -orbit.size / 2,
+                  }}
+                  animate={{
+                    rotate: [orbit.startAngle, orbit.startAngle + 360],
+                  }}
+                  transition={{
+                    duration: orbit.duration,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  {/* Counter-rotate to keep icon upright */}
+                  <motion.div
+                    className="w-full h-full"
+                    animate={{
+                      rotate: [0, -360],
+                    }}
+                    transition={{
+                      duration: orbit.duration,
+                      repeat: Infinity,
+                      ease: "linear",
                     }}
                   >
-                    <img
-                      src={icon.src}
-                      alt={icon.alt}
-                      className="w-full h-full rounded-full object-contain"
-                      loading="lazy"
-                    />
-                  </div>
-                );
-              })}
+                    {/* Translate outward to orbit radius */}
+                    <motion.div
+                      className="w-full h-full rounded-full bg-black/70 border-2 border-[rgba(255,56,56,0.4)] flex items-center justify-center cursor-pointer backdrop-blur-sm"
+                      style={{
+                        transform: `translateX(${orbit.radius}px)`,
+                      }}
+                      whileHover={{
+                        scale: 1.3,
+                        borderColor: "rgba(255, 56, 56, 0.9)",
+                        boxShadow: "0 0 20px rgba(255, 56, 56, 0.6), 0 0 40px rgba(255, 56, 56, 0.3)",
+                      }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <img
+                        src={orbit.icon.src}
+                        alt={orbit.icon.alt}
+                        className="w-[55%] h-[55%] object-contain pointer-events-none select-none"
+                        loading="lazy"
+                      />
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Inject orbit keyframes */}
-      <style jsx>{`
-        ${resumeData.orbitIcons
-          .map(
-            (icon, index) => {
-              const startAngle = (index * 360) / resumeData.orbitIcons.length;
-              const radius = 120 + index * 40;
-              return `
-            @keyframes orbit${index} {
-              from {
-                transform: rotate(${startAngle}deg) translateX(${radius}px) rotate(-${startAngle}deg);
-              }
-              to {
-                transform: rotate(${startAngle + 360}deg) translateX(${radius}px) rotate(-${startAngle + 360}deg);
-              }
-            }
-          `;
-            }
-          )
-          .join("")}
-      `}</style>
     </section>
   );
 }
